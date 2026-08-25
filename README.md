@@ -13,9 +13,10 @@ characterise the phenomic, neuroimaging, genetic, and causal architecture of tho
 
 ![Study design](Figure1.png)
 
-*Figure 1. Study design. (1) Population profiles — phenome-wide association screen across 1,194
-phenotypes in UKB (N = 245,407), with mental-health-relevant hits replicated in AABC (N = 321).
-(2) Brain patterns — bootstrap linear discriminant analysis of multimodal MRI in UKB (N = 36,929),
+*Figure 1. Study design. (1) Population profiles — phenome-wide association screen across 12 phenotype
+categories in UKB (N = 245,407; 1,194 phenotypes for HD and 1,233 for LD), with mental-health-relevant
+findings examined in AABC (N = 126–394 per measure, varying with questionnaire completeness).
+(2) Brain patterns — bootstrap linear discriminant analysis of multimodal MRI in UKB (N = 27,030),
 validated in AABC (N = 403). (3) Genetic architectures — GWAS in European-ancestry UKB participants
 (N = 211,259), followed by genome-wide fine-mapping, spatially resolved heritability mapping, and
 integrated effector-gene prioritization. (4) Causal links — bidirectional Mendelian randomization
@@ -74,14 +75,15 @@ Robustness of the split was assessed across b ∈ {0, 0.05, …, 1.00}. AABC was
 
 [`code/01_phenome-wide-association/phwas_PHESANT.sh`](code/01_phenome-wide-association/phwas_PHESANT.sh)
 
-HD and LD were each screened against **1,194 phenotypes spanning 12 categories** using
+HD and LD were each screened against phenotypes spanning **12 categories** (1,194 phenotype-level tests
+for HD and 1,233 for LD, 2,427 in total) using
 [PHESANT](https://github.com/MRCIEU/PHESANT), which assigns every raw UKB field a variable type
 (continuous, ordinal, binary, unordered categorical) and applies the matching transform and model —
 linear, logistic, or multinomial-logistic. Each contrast is case (1) versus its own MVPA-matched coupled
 reference (0), adjusted for age, sex, and assessment centre, and run in 20 parallel parts.
 
-Significance threshold: **P < 0.05 / 1,194 / 2 = 2.09 × 10⁻⁵** (−log₁₀P > 4.68), correcting jointly for
-the phenotype count and the two decoupled phenotypes tested in parallel.
+Significance threshold: **P < 0.05 / 2,427 = 2.06 × 10⁻⁵** (−log₁₀P > 4.69), correcting jointly across
+the full set of tests from both decoupled phenotypes.
 
 The script as committed runs the `high_mvpa_bmi_uncouple` contrast; swap `--traitofinterest` and
 `--resDir` to the `low_mvpa_bmi_uncouple` values for the LD arm.
